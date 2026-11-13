@@ -1,0 +1,13 @@
+# Pythoni vahemälu
+__pycache__/
+*.py[cod]
+
+# Virtuaalkeskkond
+venv/
+.venv/
+env/
+.env
+
+# VS Code ja OS failid
+.vscode/
+.DS_Store
