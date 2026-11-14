@@ -17,9 +17,9 @@
 
 import csv
 
-ruum_number_1 = 'ruum_number_1.csv'
-ruum_number_2 = 'ruum_number_2.csv'
-ruum_number_3 = 'ruum_number_2.csv'
+ruum_number_1 = 'ruum_number_1.txt'
+ruum_number_2 = 'ruum_number_2.txt'
+ruum_number_3 = 'ruum_number_2.txt'
 
 
 # funktsioonid
@@ -27,18 +27,7 @@ ruum_number_3 = 'ruum_number_2.csv'
 
 def kirjuta_järjendist_faili(faili_nimi, järjend_kirjutamiseks):
     with open(faili_nimi, 'w', newline='', encoding='UTF-8') as fail:
-        kirjutaja = csv.writer(fail)
-
-        # Päis
-        kirjutaja.writerow([
-            'Kuupäev',
-            'Alguse kellaaeg',
-            'Lõpu kellaaeg',
-            'Broneerija',
-            'Soodustus'
-        ])
-
-        # Kõik broneeringud korraga
+        kirjutaja = csv.writer(fail, delimiter=';')
         kirjutaja.writerows(järjend_kirjutamiseks)
 
 
@@ -46,12 +35,11 @@ def loe_failist_järjendisse(faili_nimi):
     broneeringud = []
 
     with open(faili_nimi, 'r', encoding='UTF-8') as fail:
-        lugeja = csv.reader(fail)
-
-        next(lugeja) # see jätab päise vahele
+        lugeja = csv.reader(fail, delimiter=';')
 
         for rida in lugeja:
-            broneeringud.append(rida)
+            if rida:
+                broneeringud.append(rida)
 
     return broneeringud
 
@@ -99,26 +87,48 @@ while True:
         ruum_broneerimiseks = input('Sisesta ruum mida soovid broneerida (kas 1; 2 või 3)')
         if ruum_broneerimiseks == '1':
             ruum_nr_1_järjend = loe_failist_järjendisse(ruum_number_1)
-            kontroll = False
-            while kontroll != True:
+            while True:
                 sisestatud_aasta = input('Sisesta aasta: ')
                 sisestatud_kuu = input('Sisesta kuu: ')
                 sisestatud_päev = input('Sisesta päev: ')
                 sisestatud_kuupäev = sisestatud_aasta + '-' + sisestatud_kuu + '-' + sisestatud_päev
                 sisestatud_algus_kellaeg = input('Sisesta alguse kella-aeg (täistund): ')
                 sisestatud_lõpp_kellaeg = input('Sisesta ruumide vabastamise kella-aeg (täistund): ')
-                for i in range(len(ruum_nr_1_järjend)):
-                    if sisestatud_kuupäev == ruum_nr_1_järjend[i][0] and sisestatud_algus_kellaeg < ruum_nr_1_järjend[i][2] and sisestatud_lõpp_kellaeg > ruum_nr_1_järjend[i][1]:
-                        print('Sellel ajal on ruum juba broneeritud')
-                    else:
-                        kontroll = True
-                        sisestatud_kollektiiv_nimi = input('Sisesta oma nimi või kollektiivi nimi: ')
-                        sisestatud_soodustuse_tõend = input('Kas soodustus on? (vasta kas jah või ei): ')
-                        broneering = [sisestatud_kuupäev, sisestatud_algus_kellaeg, sisestatud_lõpp_kellaeg, sisestatud_kollektiiv_nimi, sisestatud_soodustuse_tõend]
-                        ruum_nr_1_järjend.append(broneering)
-                        ruum_nr_1_järjend.sort(key=lambda rida: (rida[0], rida[1])) # sorteerib järjendi kronoloogilises järjekorras (kasutasin siin tehisaru natuke abiks)
-                        kirjuta_järjendist_faili(ruum_number_1, ruum_nr_1_järjend)
-                        print('Aeg broneeritud')
+                try:
+                    algus_tund = int(sisestatud_algus_kellaeg)
+                    lõpp_tund = int(sisestatud_lõpp_kellaeg)
+                except ValueError:
+                    print('Sisesta kellaajad täistundidena, näiteks 9 ja 17.')
+                    continue
+
+                if not 0 <= algus_tund < lõpp_tund <= 24:
+                    print('Lõpuaeg peab olema algusajast hilisem ja kellaajad vahemikus 0 kuni 24.')
+                    continue
+
+                aeg_kattub = any(
+                    sisestatud_kuupäev == broneering[0]
+                    and algus_tund < int(broneering[2])
+                    and lõpp_tund > int(broneering[1])
+                    for broneering in ruum_nr_1_järjend
+                )
+                if aeg_kattub:
+                    print('Sellel ajal on ruum juba broneeritud')
+                    continue
+
+                sisestatud_kollektiiv_nimi = input('Sisesta oma nimi või kollektiivi nimi: ')
+                sisestatud_soodustuse_tõend = input('Kas soodustus on? (vasta kas jah või ei): ')
+                broneering = [
+                    sisestatud_kuupäev,
+                    sisestatud_algus_kellaeg,
+                    sisestatud_lõpp_kellaeg,
+                    sisestatud_kollektiiv_nimi,
+                    sisestatud_soodustuse_tõend
+                ]
+                ruum_nr_1_järjend.append(broneering)
+                ruum_nr_1_järjend.sort(key=lambda rida: (rida[0], int(rida[1])))
+                kirjuta_järjendist_faili(ruum_number_1, ruum_nr_1_järjend)
+                print('Aeg broneeritud')
+                break
     elif vaata_või_broneeri == '3':
         break
 
