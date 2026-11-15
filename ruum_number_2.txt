@@ -1,0 +1,6 @@
+2026-11-17;16;20;Margus Mootor;jah
+2026-11-29;19;22;Mootorratturite koor;jah
+2026-11-30;14;17;Jalgratturite tantsuklubi;ei
+2026-12-2;19;22;Tantsurühm Kabujalakesed;jah
+2026-12-4;17;21;Segakoor TÜ;jah
+2026-12-24;16;21;Villu;ei
