@@ -18,7 +18,7 @@ Põhivõimalused:
 
 - Vaba aja kontroll. Programm ei luba lisada broneeringut, mis kattub samas ruumis olemasolevaga. 
 
-- Lahtiolekuajad. Tavalisi üritusi saab broneerida kella 8–22, pidusid kuni kella 2-ni öösel. 
+- Lahtiolekuajad. Tavalisi üritusi saab broneerida kella 8–23, pidusid kuni kella 2-ni öösel. 
 
 - Korduv broneering. Sama aja saab lisada mitmeks nädalaks järjest. Programm näitab, millised kuupäevad on juba hõivatud. 
 
