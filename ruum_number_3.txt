@@ -1,5 +1,0 @@
-2026-11-18;17;21;Tantsuklubi Tango;ei
-2026-12-3;18;21;Tantsurühm X;jah
-2026-12-5;16;20;Segakoor Y;ei
-2026-12-25;12;15;Vahur;ei
-2026-12-26;17;22;Rumba;ei
